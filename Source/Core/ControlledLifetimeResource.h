@@ -44,7 +44,9 @@ public:
 
 	T* operator->()
 	{
+#if !defined(RMLUI_PLATFORM_WIN32) || defined(RMLUI_STATIC_LIB)
 		RMLUI_ASSERTMSG(pointer, "Resource used before it was initialized, or after it was shut down.");
+#endif
 		return pointer;
 	}
 
